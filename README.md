@@ -88,4 +88,5 @@ separators, so check them when adding or moving settings.
 Release
 -------
 `release.sh` lints the code, validates translations, builds the add-on zip (`make`) and, on a tag, uploads it as a GitHub release.
+The description of the release is the section of its version in `changelog.md` of lt2http, so push that first.
 The lt2http binaries are released separately, from the lt2http repository into lt2http-binaries.

@@ -39,13 +39,16 @@ zip: $(ZIP_FILE)
 
 upload:
 	# ifneq would be decided when the Makefile is read, before the check runs, so check in the shell
+	# The changes of the add-on are in the changelog of lt2http, in the section of the same version
+	notes=$$(wget -qO- https://raw.githubusercontent.com/ElementumOrg/lt2http/master/changelog.md | \
+		awk '/^## / { found = $$2 == "$(VERSION)"; next } found && NF'); \
 	github-release info --user $(GIT_USER) --repo $(GIT_REPOSITORY) --tag v$(VERSION) >/dev/null 2>&1 || \
 	github-release release \
 		--user $(GIT_USER) \
 		--repo $(GIT_REPOSITORY) \
 		--tag v$(VERSION) \
 		--name "$(VERSION)" \
-		--description "$(VERSION)"
+		--description "$${notes:-$(VERSION)}"
 	# A new release takes a few seconds to be found by its tag
 	for i in 1 2 3 4 5 6; do \
 		github-release upload \
